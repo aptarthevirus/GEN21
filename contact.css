@@ -1,0 +1,182 @@
+/*==================== CONTACT PAGE ====================*/
+.contact {
+  text-align: center;
+  padding: 28px 12px 20px;
+  margin-bottom: 20px;
+}
+
+.contact .home__badge {
+  display: inline-block;
+  background: var(--accent-yellow);
+  color: var(--title-color);
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 3px solid #2c2c2c;
+  box-shadow: 0 3px 0 #2c2c2c;
+  margin-bottom: 18px;
+}
+
+.contact h1 {
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  margin-bottom: 14px;
+}
+
+.contact h1 .orange {
+  color: var(--first-color);
+}
+
+.contact .home__description {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 560px;
+  margin: 0 auto;
+  opacity: 0.95;
+}
+
+.contact__container.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+   .contact__container.grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.reach-card {
+  padding: 28px 24px;
+}
+
+.card-title {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--title-color);
+  margin-bottom: 18px;
+  text-shadow: none;
+}
+
+.contact__form {
+  display: grid;
+  gap: 16px;
+}
+
+.contact__field label {
+  display: block;
+  font-weight: 800;
+  color: var(--title-color);
+  margin-bottom: 8px;
+  font-size: 0.98rem;
+}
+
+.contact__required {
+  color: var(--first-color);
+}
+
+.contact__field input,
+.contact__field select,
+.contact__field textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--title-color);
+  background: #fffdf8;
+  border: 3px solid #2c2c2c;
+  border-radius: 14px;
+  padding: 14px 14px;
+  outline: none;
+  transition: box-shadow 0.15s, border-color 0.15s, background-color 0.15s;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.08);
+}
+
+.contact__field input::placeholder,
+.contact__field textarea::placeholder {
+  color: #8a8f96;
+}
+
+.contact__field input:focus,
+.contact__field select:focus,
+.contact__field textarea:focus {
+  border-color: var(--first-color);
+  box-shadow: 0 0 0 4px rgba(255, 122, 26, 0.18);
+  background: #ffffff;
+}
+
+.contact__field textarea {
+  resize: vertical;
+  min-height: 140px;
+  line-height: 1.5;
+}
+
+.contact__error {
+  min-height: 1.2em;
+  margin-top: 8px;
+  margin-bottom: 0;
+  color: #c53b2d;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.contact__button {
+  justify-self: start;
+  margin-top: 4px;
+}
+
+.contact__note {
+  margin: 0;
+  color: var(--text-color);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.contact__status {
+  min-height: 1.2em;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.contact__status-error {
+  color: #c53b2d;
+}
+
+.contact__status-success {
+  color: #2f7a3e;
+}
+
+.contact__info .card {
+  margin-bottom: 16px;
+}
+
+.contact__link {
+  color: var(--first-color-alt);
+  font-weight: 800;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.contact__link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .reach-card {
+    padding: 22px 16px;
+  }
+
+  .contact__button {
+    width: 100%;
+    justify-content: center;
+  }
+}
