@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact - GEN21</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="contact.css" />
+</head>
+<body>
+  <div id="blob" aria-hidden="true"></div>
+  <div id="blur" aria-hidden="true"></div>
+  <div class="floater f-cap" aria-hidden="true">
+    <svg viewBox="0 0 64 64" fill="none" stroke="#2c2c2c" stroke-width="3" stroke-linejoin="round">
+      <path d="M14 30v11c0 5 8 9 18 9s18-4 18-9V30" fill="#ffffff" />
+      <path d="M32 12L4 24l28 12 28-12z" fill="#8b5a2b" />
+      <path d="M56 26v14" stroke-linecap="round" />
+      <circle cx="56" cy="43" r="3" fill="#ff7a1a" />
+    </svg>
+  </div>
+
+  <div class="container">
+    <header class="header">
+      <div class="nav__logo">GEN<span>21</span></div>
+      <nav class="nav__list">
+        <a href="Index.html#about">About</a>
+        <a href="Index.html#programs">Programs</a>
+        <a href="Index.html#how">Get involved</a>
+        <a href="Index.html#faq">FAQ</a>
+      </nav>
+    </header>
+
+    <section class="contact section">
+      <div class="home__badge">Get in touch</div>
+      <h1>Contact <span class="orange">GEN21</span></h1>
+      <p class="home__description">Want to volunteer, donate books, or ask a question? Send us a message and a real teen on the team will reply.</p>
+    </section>
+
+    <section class="contact__container grid">
+      <div class="card reach-card">
+        <h2 class="card-title">Send a message</h2>
+        <form id="reachForm" class="contact__form" novalidate>
+          <div class="contact__field">
+            <label for="f-name">Your name <span class="contact__required">*</span></label>
+            <input type="text" id="f-name" name="name" autocomplete="name" required placeholder="Your full name" />
+            <p class="contact__error" id="err-nm" aria-live="polite"></p>
+          </div>
+
+          <div class="contact__field">
+            <label for="f-email">Email address <span class="contact__required">*</span></label>
+            <input type="email" id="f-email" name="email" autocomplete="email" required placeholder="you@example.com" />
+            <p class="contact__error" id="err-em" aria-live="polite"></p>
+          </div>
+
+          <div class="contact__field">
+            <label for="f-topic">I want to...</label>
+            <select id="f-topic" name="subject">
+              <option value="Volunteer">Volunteer</option>
+              <option value="Donate books or supplies">Donate books or supplies</option>
+              <option value="Sponsor a study kit">Sponsor a study kit</option>
+              <option value="Ask a question">Ask a question</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="contact__field">
+            <label for="f-msg">Message <span class="contact__required">*</span></label>
+            <textarea id="f-msg" name="message" rows="6" required placeholder="Tell us how you'd like to help or what you'd like to know..."></textarea>
+            <p class="contact__error" id="err-msg" aria-live="polite"></p>
+          </div>
+
+          <button type="submit" class="button button--primary contact__button">Send message</button>
+          <p class="contact__note">This will open your email app with your message ready to send to <strong>aptar1512@gmail.com</strong>.</p>
+          <p class="contact__status" id="formMsg" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="contact__info">
+        <div class="card">
+          <h3>Other ways to reach us</h3>
+          <ul class="about__list">
+            <li><strong>Email:</strong> <a class="contact__link" href="mailto:aptar1512@gmail.com">aptar1512@gmail.com</a></li>
+            <li><strong>Volunteer:</strong> Join us on weekends and teach what you know.</li>
+            <li><strong>Donate:</strong> Old books, notebooks, stationery, or devices you no longer use.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Before you message</h3>
+          <p style="margin-bottom:0;">GEN21 is a teen-led initiative. We read every message and try to reply as soon as we can.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>&copy; GEN21 &mdash; Educational initiative by teens, for teens</p>
+      <p style="margin-top:6px;"><a href="Index.html">Back to home</a></p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('reachForm');
+      var status = document.getElementById('formMsg');
+
+      function showError(id, message) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = message;
+      }
+
+      function clearErrors() {
+        showError('err-nm', '');
+        showError('err-em', '');
+        showError('err-msg', '');
+        status.textContent = '';
+        status.className = 'contact__status';
+      }
+
+      function isValidEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearErrors();
+
+        var name = document.getElementById('f-name').value.trim();
+        var email = document.getElementById('f-email').value.trim();
+        var subject = document.getElementById('f-topic').value;
+        var message = document.getElementById('f-msg').value.trim();
+        var ok = true;
+
+        if (!name) {
+          showError('err-nm', 'Please enter your name.');
+          ok = false;
+        }
+        if (!email) {
+          showError('err-em', 'Please enter your email address.');
+          ok = false;
+        } else if (!isValidEmail(email)) {
+          showError('err-em', 'Please enter a valid email address.');
+          ok = false;
+        }
+        if (!message) {
+          showError('err-msg', 'Please enter a message.');
+          ok = false;
+        }
+
+        if (!ok) {
+          status.textContent = 'Please fix the highlighted fields.';
+          status.className = 'contact__status contact__status-error';
+          return;
+        }
+
+        var mailSubject = encodeURIComponent('GEN21 Contact: ' + subject);
+        var bodyLines = [
+          'Name: ' + name,
+          'Email: ' + email,
+          'Topic: ' + subject,
+          '',
+          'Message:',
+          message
+        ];
+        var mailBody = encodeURIComponent(bodyLines.join('\n'));
+        var mailto = 'mailto:aptar1512@gmail.com?subject=' + mailSubject + '&body=' + mailBody;
+
+        status.textContent = 'Opening your email app...';
+        status.className = 'contact__status contact__status-success';
+        window.location.href = mailto;
+      });
+    })();
+  </script>
+</body>
+</html>
