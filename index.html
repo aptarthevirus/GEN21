@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -17,10 +17,10 @@
       --background-alt: #3a9092;
       --ink: #fffff5;
       --muted: #ffff;
-      --line: rgba(5, 60, 188, 0.14);
-      --panel: #f8fafc;
+      --line: rgba(205, 205, 205, 0.14);
+      --panel: #000000;
       --accent: #ffff;
-      --accent-light: #e2f700;
+      /* --accent-light: #f70000; */
       --accent-dark: #58fc00;
       --max: 1160px;
       --font-body: "DM Sans", sans-serif;
@@ -141,7 +141,7 @@
       transform: translateY(0);
     }
 
-    .site-header {
+    .web-header {
       position: sticky;
       top: 0;
       z-index: 20;
@@ -228,20 +228,20 @@
       text-transform: uppercase;
     }
 
-    .hero-copy {
+    .hero-xe {
       max-width: 520px;
       color: var(--muted);
       font-size: 1.06rem;
     }
 
-    .hero-actions {
+    .hero-act {
       display: flex;
       align-items: center;
       gap: 14px;
       margin-top: 32px;
     }
 
-    .button {
+    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -259,12 +259,12 @@
         background-color 0.2s ease;
     }
 
-    .button:hover {
+    .btn:hover {
       border-color: var(--accent);
       transform: translateY(-2px);
     }
 
-    .button.primary {
+    .btn.primary {
       border-color: #286f71;
       background: #286f71;
       color: #f8fafc;
@@ -273,7 +273,7 @@
         0 8px 20px -8px rgba(35, 73, 76, 0.45);
     }
 
-    .button.primary:hover {
+    .btn.primary:hover {
       border-color: #205b5d;
       background: #205b5d;
     }
@@ -361,30 +361,30 @@
       border-color: var(--accent);
     }
 
-    .projects {
+    .cards {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
+      gap: 20px;
     }
 
-    .project {
+    .card {
       overflow: hidden;
       border: 1px solid var(--line);
       border-radius: 14px;
       background: var(--panel);
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 12px 30px rgba(96, 144, 255, 0.06);
       transition:
-        transform 0.25s ease,
-        border-color 0.25s ease;
+        transform 0.30s ease,
+        border-color 0.30s ease;
     }
 
-    .project:hover {
-      border-color: rgba(35, 73, 76, 0.45);
+    .card:hover {
+      border-color: rgba(72, 243, 255, 0.45);
       transform: translateY(-6px);
     }
 
-    .project-visual {
-      position: relative;
+    .card-visual {
+      position: absolute;
       display: flex;
       min-height: 210px;
       align-items: end;
@@ -394,31 +394,31 @@
       color: var(--accent-dark);
     }
 
-    .project:nth-child(2) .project-visual {
+    .card:nth-child(I) .project-visual {
       background: var(--background-alt);
       color: #f8fafc;
     }
 
-    .project:nth-child(3) .project-visual {
+    .card:nth-child(I) .project-visual {
       background: #94a3b8;
       color: var(--ink);
     }
 
-    .project-visual::before {
+    .card-visual::before {
       content: "";
-      position: absolute;
+      position: relative;
       top: -55px;
       right: -40px;
       width: 210px;
       height: 210px;
-      border: 1px solid currentColor;
+      border: 3px;
       border-radius: 50%;
       box-shadow:
         0 0 0 30px rgba(255, 255, 255, 0.08),
         0 0 0 60px rgba(255, 255, 255, 0.06);
     }
 
-    .project-number {
+    .card-num {
       position: relative;
       font-family: var(--font-mono);
       font-size: 3.3rem;
@@ -426,22 +426,24 @@
       letter-spacing: -0.02em;
     }
 
-    .project-info {
+    .card-info {
       padding: 21px 22px 24px;
+      font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+
     }
 
-    .project-info p {
+    .card-info p {
       margin-top: 7px;
       color: var(--muted);
-      font-size: 0.86rem;
+      font-size: 0.90rem;
     }
 
-    .services {
+    .doable {
       display: flex;
       flex-direction: column;
     }
 
-    .service {
+    .do {
       position: relative;
       display: grid;
       grid-template-columns: 4.5rem 1fr;
@@ -451,11 +453,11 @@
       border-top: 1px solid var(--line);
     }
 
-    .service:last-child {
+    .do:last-child {
       border-bottom: 1px solid var(--line);
     }
 
-    .service::before {
+    .do::before {
       content: "";
       position: absolute;
       inset: 0;
@@ -465,11 +467,11 @@
       transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .service:hover::before {
+    .do:hover::before {
       transform: scaleX(1);
     }
 
-    .service-index {
+    .do-index {
       position: relative;
       z-index: 1;
       padding-top: 0.25rem;
@@ -478,12 +480,12 @@
       font-size: 0.95rem;
     }
 
-    .service-body {
+    .do-body {
       position: relative;
       z-index: 1;
     }
 
-    .service p {
+    .do p {
       max-width: 58ch;
       margin-top: 0.6rem;
       color: var(--muted);
@@ -541,7 +543,7 @@
       align-items: end;
       gap: 60px;
       padding: 100px 0;
-      color: #032f5b;
+      color: #ebebeb;
     }
 
     section.cta-section {
@@ -558,7 +560,7 @@
       color: #2bd1c3;
     }
 
-    .cta .button {
+    .cta .btn {
       border-color: #4fa0f0;
       background: #424343;
       color: var(--accent);
@@ -619,7 +621,7 @@
         padding: 80px 0 72px;
       }
 
-      .hero-actions {
+      .hero-act {
         flex-wrap: wrap;
       }
 
@@ -640,7 +642,7 @@
         margin-top: 24px;
       }
 
-      .service {
+      .do {
         grid-template-columns: 3rem 1fr;
       }
 
@@ -668,9 +670,9 @@
   <video class="bg-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
     <source src="home_bg_vid.mp4" type="video/mp4" />
   </video>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#main-thing">Skip to main content</a>
 
-  <header class="site-header">
+  <header class="web-header">
     <nav class="nav shell" aria-label="Main navigation">
       <a class="brand" href="#top" aria-label="GEN 21 home">GEN 21</a>
       <div class="nav-links">
@@ -683,16 +685,16 @@
     </nav>
   </header>
 
-  <main id="main-content">
+  <main id="main-thing">
     <section class="hero shell" id="top" aria-labelledby="hero-title">
       <div class="eyebrow">Teach someone, something</div>
       <h1 id="hero-title">Community to learn, teach and <span>grow together.</span></h1>
-      <p class="hero-copy">
+      <p class="hero-xe">
         GEN 21 is a teen initiative by teens for teens.
       </p>
-      <div class="hero-actions">
-        <a class="button primary" href="#get-involved">How to join</a>
-        <a class="button" href="#programs">Programs</a>
+      <div class="hero-act">
+        <a class="btn primary" href="#get-involved">How to join</a>
+        <a class="btn" href="#programs">Programs</a>
       </div>
       <div class="availability">
         <span class="dot" aria-hidden="true"></span>
@@ -733,7 +735,7 @@
       <div class="shell">
         <div class="section-heading">
           <div>
-            <div class="eyebrow">What we do</div>
+            <div class="eyebrow">Programs</div>
             <h2 id="programs-title">Teach each other whatever we know.</h2>
           </div>
           <p>
@@ -741,26 +743,26 @@
           </p>
         </div>
 
-        <div class="projects">
-          <article class="project">
-            <div class="project-visual"><span class="project-number">1</span></div>
-            <div class="project-info">
+        <div class="cards">
+          <article class="card">
+            <div class="card-visual"><span class="card-number">I</span></div>
+            <div class="card-info">
               <h3>Weekend learning</h3>
               <p>Reading, writing, basic mathematics, science, English, and computer basics.</p>
             </div>
           </article>
 
-          <article class="project">
-            <div class="project-visual"><span class="project-number">02</span></div>
-            <div class="project-info">
+          <article class="card">
+            <div class="card-visual"><span class="card-number">II</span></div>
+            <div class="card-info">
               <h3>Learning materials</h3>
               <p>Clean books, notebooks, pens, practice papers, and useful devices, and also from others experiences.</p>
             </div>
           </article>
 
-          <article class="project">
-            <div class="project-visual"><span class="project-number">3</span></div>
-            <div class="project-info">
+          <article class="card">
+            <div class="card-visual"><span class="card-number">III</span></div>
+            <div class="card-info">
               <h3>Guidance and mentorship</h3>
               <p>Each teen will get a mentor and each teen be a mentor.</p>
             </div>
@@ -781,28 +783,28 @@
           </p>
         </div>
 
-        <div class="services">
-          <article class="service">
-            <span class="service-index">01</span>
-            <div class="service-body">
+        <div class="doable">
+          <article class="do">
+            <span class="do-index">I</span>
+            <div class="do-body">
               <h3>Choose where you fit best</h3>
               <p>Learn, mentor another teen, or donate materials. Start with one small contribution, lets show u r a human.</p>
             </div>
           </article>
 
-          <article class="service">
-            <span class="service-index">02</span>
-            <div class="service-body">
+          <article class="do">
+            <span class="do-index">II</span>
+            <div class="do-body">
               <h3>Meet at a session</h3>
               <p>Bring yourself. Useful study materials that are no longer in ur use.</p>
             </div>
           </article>
 
-          <article class="service">
-            <span class="service-index">3</span>
-            <div class="service-body">
+          <article class="do">
+            <span class="do-index">III</span>
+            <div class="do-body">
               <h3>Keep learning</h3>
-              <p>Ask questions, try again, and no need to pay anything. Progress is not comparison.</p>
+              <p>Ask questions, try again, and no need to pay anything. Progress is not comparison. We will go slow but we will defenately achive..</p>
             </div>
           </article>
         </div>
@@ -821,26 +823,26 @@
           </p>
         </div>
 
-        <div class="services">
-          <article class="service">
-            <span class="service-index">A</span>
-            <div class="service-body">
+        <div class="doable">
+          <article class="do">
+            <span class="do-index">A</span>
+            <div class="do-body">
               <h3>Volunteer as a teen mentor</h3>
               <p>Help with a subject, skill, hobby or study habit you already understand.</p>
             </div>
           </article>
 
-          <article class="service">
-            <span class="service-index">B</span>
-            <div class="service-body">
+          <article class="do">
+            <span class="do-index">B</span>
+            <div class="do-body">
               <h3>Share useful learning materials</h3>
               <p>Donate clean books, notebooks, stationery, or devices that are still usable and not in ur use.</p>
             </div>
           </article>
 
-          <article class="service">
-            <span class="service-index">C</span>
-            <div class="service-body">
+          <article class="do">
+            <span class="do-index">C</span>
+            <div class="do-body">
               <h3>Help create a safe learning space</h3>
               <p>Adults can support with a quiet venue, snacks, scheduling, or safeguarding, that will be enough I guess.</p>
             </div>
@@ -893,9 +895,9 @@
           <div>
             <div class="eyebrow">One small step</div>
             <h2 id="cta-title">Start with one useful thing.</h2>
-            <p>Learn a topic, explain something to a friend, or gather a few books that someone else could use.</p>
+            <p>Learn a topic, explain something to so one, or gather a few books that someone else could use.</p>
           </div>
-          <a class="button" href="#top">Back to the top</a>
+          <a class="btn" href="#top">Back to the top</a>
         </div>
       </div>
     </section>
